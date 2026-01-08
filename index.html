@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Hiragana/Katakana - Alat & Peralatan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5e72e4;
+            --secondary-color: #f5365c;
+            --success-color: #2dce89;
+            --warning-color: #fb6340;
+            --info-color: #11cdef;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans JP', sans-serif;
+            background-color: #f8f9fe;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+        }
+
+        .score-container {
+            display: flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        .quiz-options {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .options-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--light-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .question-container {
+            margin-bottom: 2rem;
+        }
+
+        .question-label {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .hint-container {
+            background: #f0f5ff;
+            border-left: 4px solid var(--info-color);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hint-text {
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+        .answer-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-label {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #495057;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(94, 114, 228, 0.1);
+        }
+
+        .answer-input.correct {
+            border-color: var(--success-color);
+            background-color: rgba(45, 206, 137, 0.1);
+        }
+
+        .answer-input.incorrect {
+            border-color: var(--secondary-color);
+            background-color: rgba(245, 54, 92, 0.1);
+        }
+
+        .feedback-container {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .feedback-container.correct {
+            background-color: rgba(45, 206, 137, 0.1);
+            border: 1px solid var(--success-color);
+        }
+
+        .feedback-container.incorrect {
+            background-color: rgba(245, 54, 92, 0.1);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feedback-title.correct {
+            color: var(--success-color);
+        }
+
+        .feedback-title.incorrect {
+            color: var(--secondary-color);
+        }
+
+        .feedback-text {
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+        .correct-answer {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4c63d2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(94, 114, 228, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #26b877;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 206, 137, 0.3);
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .quiz-complete {
+            text-align: center;
+            padding: 3rem 0;
+            display: none;
+        }
+
+        .quiz-complete.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .complete-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        .complete-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .complete-message {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #6c757d;
+        }
+
+        .final-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 0.5s;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .quiz-container {
+                padding: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.5rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><span class="logo">📝</span> Quiz Hiragana/Katakana</h1>
+                <div class="score-container">
+                    <div class="score-item">
+                        <span class="score-label">Benar</span>
+                        <span class="score-value" id="correctScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Salah</span>
+                        <span class="score-value" id="incorrectScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="quiz-options">
+                <h2 class="options-title">Pilih Mode Quiz</h2>
+                <div class="options-container">
+                    <button class="option-btn active" id="sequentialBtn">
+                        <i class="fas fa-list-ol"></i> Berurutan
+                    </button>
+                    <button class="option-btn" id="randomBtn">
+                        <i class="fas fa-random"></i> Acak
+                    </button>
+                    <button class="option-btn" id="hiraganaBtn">
+                        <i class="fas fa-font"></i> Hiragana
+                    </button>
+                    <button class="option-btn" id="katakanaBtn">
+                        <i class="fas fa-font"></i> Katakana
+                    </button>
+                    <button class="option-btn" id="bothBtn">
+                        <i class="fas fa-font"></i> Keduanya
+                    </button>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Soal 1 dari 28</div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-number" id="quizNumber">1</div>
+                
+                <div id="quizContent">
+                    <div class="question-container">
+                        <div class="question-label">Arti dalam Bahasa Indonesia:</div>
+                        <div class="question-text" id="questionText">Palu / Hammer</div>
+                    </div>
+
+                    <div class="hint-container">
+                        <div class="hint-text">
+                            <i class="fas fa-lightbulb"></i> <strong>Petunjuk:</strong> Tulis dalam huruf Hiragana atau Katakana sesuai dengan yang diminta.
+                        </div>
+                    </div>
+
+                    <div class="answer-container">
+                        <div class="answer-label">Jawaban Anda:</div>
+                        <input type="text" class="answer-input" id="answerInput" placeholder="Ketik jawaban di sini...">
+                    </div>
+
+                    <div class="feedback-container" id="feedbackContainer">
+                        <div class="feedback-title" id="feedbackTitle">
+                            <i class="fas fa-check-circle"></i> <span>Benar!</span>
+                        </div>
+                        <div class="feedback-text" id="feedbackText">
+                            Jawaban Anda benar! Lanjutkan!
+                        </div>
+                    </div>
+
+                    <div class="button-container">
+                        <button class="btn btn-primary" id="checkBtn">
+                            <i class="fas fa-check"></i> Periksa Jawaban
+                        </button>
+                        <button class="btn btn-secondary" id="skipBtn">
+                            <i class="fas fa-forward"></i> Lewati
+                        </button>
+                        <button class="btn btn-success" id="nextBtn" style="display: none;">
+                            <i class="fas fa-arrow-right"></i> Soal Berikutnya
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-complete" id="quizComplete">
+                    <div class="complete-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2 class="complete-title">Quiz Selesai!</h2>
+                    <p class="complete-message">Selamat! Anda telah menyelesaikan semua soal quiz.</p>
+                    <div class="final-score" id="finalScore">
+                        Skor Akhir: 0/28
+                    </div>
+                    <button class="btn btn-primary" id="restartBtn">
+                        <i class="fas fa-redo"></i> Mulai Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <span class="footer-text">© 2023 Quiz Hiragana/Katakana</span>
+                <span class="footer-text">Belajar Bahasa Jepang dengan Mudah</span>
+            </div>
+        </footer>
+
+    <script>
+        // Data Quiz
+        const quizData = [
+            { id: 1, indonesia: "Palu / Hammer", hiragana: "かなづち", katakana: "ハンマー" },
+            { id: 2, indonesia: "Tang", hiragana: "", katakana: "ペンチ" },
+            { id: 3, indonesia: "Pemotong Kawat (Nipper)", hiragana: "", katakana: "ニッパー" },
+            { id: 4, indonesia: "Kunci L", hiragana: "ろっかくレンチ", katakana: "" },
+            { id: 5, indonesia: "Meteran / Tape Measure", hiragana: "まきじゃく", katakana: "メジャー" },
+            { id: 6, indonesia: "Gunting", hiragana: "はさみ", katakana: "" },
+            { id: 7, indonesia: "Cutter / Pisau Pemotong", hiragana: "", katakana: "カッター" },
+            { id: 8, indonesia: "Jangka Sorong (Vernier Caliper)", hiragana: "", katakana: "ノギス" },
+            { id: 9, indonesia: "Obeng Plus (+)", hiragana: "", katakana: "プラスドライバー" },
+            { id: 10, indonesia: "Obeng Minus (-)", hiragana: "", katakana: "マイナスドライバー" },
+            { id: 11, indonesia: "Kunci Pas / Spanner", hiragana: "", katakana: "スパナ、レンチ" },
+            { id: 12, indonesia: "Kikir", hiragana: "やすり", katakana: "" },
+            { id: 13, indonesia: "Siku Ukur / Penggaris Baja", hiragana: "さしがね", katakana: "スケール" },
+            { id: 14, indonesia: "Sumbat Telinga (Earplugs)", hiragana: "みみせん", katakana: "" },
+            { id: 15, indonesia: "Pakaian Kerja", hiragana: "さぎょうぎ", katakana: "" },
+            { id: 16, indonesia: "Sabuk / Ikat Pinggang", hiragana: "", katakana: "ベルト" },
+            { id: 17, indonesia: "Helm Pengaman", hiragana: "", katakana: "ヘルメット" },
+            { id: 18, indonesia: "Topi", hiragana: "ぼうし", katakana: "" },
+            { id: 19, indonesia: "Kacamata Pelindung", hiragana: "ほごめがね", katakana: "" },
+            { id: 20, indonesia: "Masker Pelindung", hiragana: "ほごマスク", katakana: "" },
+            { id: 21, indonesia: "Sepatu Safety", hiragana: "あんぜんぐつ", katakana: "" },
+            { id: 22, indonesia: "Sarung Tangan Kain (Katun)", hiragana: "ぐんて", katakana: "" },
+            { id: 23, indonesia: "Sarung Tangan Karet", hiragana: "", katakana: "ゴムてぶくろ" },
+            { id: 24, indonesia: "Sarung Tangan (Kulit/Umum)", hiragana: "かわてぶくろ", katakana: "" },
+            { id: 25, indonesia: "Jas Hujan", hiragana: "", katakana: "カッパ" },
+            { id: 26, indonesia: "Lakban / Gum Tape", hiragana: "", katakana: "ガムテープ" },
+            { id: 27, indonesia: "Tali Plastik / Tali Rafia", hiragana: "", katakana: "ビニールひも" },
+            { id: 28, indonesia: "Tali Tambang / Rope", hiragana: "", katakana: "ロープ" }
+        ];
+
+        // Kata-kata penyemangat untuk jawaban benar
+        const encouragementWords = [
+            "Hebat! Kamu jenius bahasa Jepang!",
+            "Luar biasa! Kamu pasti sering nonton anime ya?",
+            "Sempurna! Kamu bisa jadi penerjemah profesional!",
+            "Mantap! Otakmu sepertinya sudah terhubung dengan database bahasa Jepang!",
+            "Fantastis! Kamu lebih hebat dari Google Translate!",
+            "Ajaib! Kamu bisa membaca pikiran orang Jepang!",
+            "Luar biasa! Kamu pasti punya darah Jepang di dalam tubuhmu!",
+            "Sempurna! Kamu bisa jadi duta bahasa Jepang!",
+            "Mengagumkan! Kamu sepertinya bisa bicara dengan hantu Jepang!",
+            "Brilian! Kamu bisa menipu orang Jepang dengan kemampuanmu ini!",
+            "Menakjubkan! Kamu bisa mengalahkan karakter di anime!",
+            "Spektakuler! Kamu bisa menulis novel bahasa Jepang!",
+            "Sensasional! Kamu bisa jadi guru bahasa Jepang sekarang!",
+            "Luar biasa! Kamu bisa bekerja di perusahaan Jepang dengan mudah!",
+            "Fenomenal! Kamu bisa membaca manga tanpa terjemahan!"
+        ];
+
+        // Kata-kata dengan majas sinisme dan hiperbola untuk jawaban salah
+        const sarcasticWords = [
+            "Hmm... jawabanmu sepertinya terjemahan dari Google Translate versi lama!",
+            "Wah, sepertinya kamu menulis dengan mata tertutup ya?",
+            "Jawabanmu seaneh karakter anime yang suka makan rumput!",
+            "Sepertinya kamu sedang menciptakan bahasa Jepang baru ya?",
+            "Jawabanmu seunik unicorn yang sedang menari di atas pelangi!",
+            "Wah, kamu ini ahli bahasa alien ya? Bukan bahasa Jepang!",
+            "Sepertinya kamu sedang bermimpi menjadi ahli bahasa Jepang!",
+            "Jawabanmu semisterius alur cerita film horor yang tidak masuk akal!",
+            "Sepertinya kamu menulis dengan kaki bukan dengan tangan ya?",
+            "Jawabanmu seindah lukisan anak TK yang sedang marah!",
+            "Wah, kamu ini jenius dalam menciptakan bahasa yang tidak ada di dunia!",
+            "Jawabanmu seaneh karakter anime yang punya rambut warna-warni!",
+            "Sepertinya kamu sedang berkomunikasi dengan alien dari planet lain!",
+            "Jawabanmu semisterius lubang hitam yang menelan semua jawaban benar!",
+            "Wah, kamu ini ahli bahasa Jepang versi parodi ya?"
+        ];
+
+        // Variabel global
+        let currentQuestionIndex = 0;
+        let quizQuestions = [...quizData];
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let quizMode = 'sequential'; // sequential or random
+        let writingMode = 'both'; // hiragana, katakana, or both
+        let isAnswered = false;
+
+        // DOM Elements
+        const sequentialBtn = document.getElementById('sequentialBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const hiraganaBtn = document.getElementById('hiraganaBtn');
+        const katakanaBtn = document.getElementById('katakanaBtn');
+        const bothBtn = document.getElementById('bothBtn');
+        const quizNumber = document.getElementById('quizNumber');
+        const questionText = document.getElementById('questionText');
+        const answerInput = document.getElementById('answerInput');
+        const feedbackContainer = document.getElementById('feedbackContainer');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackText = document.getElementById('feedbackText');
+        const checkBtn = document.getElementById('checkBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const correctScore = document.getElementById('correctScore');
+        const incorrectScore = document.getElementById('incorrectScore');
+        const quizContent = document.getElementById('quizContent');
+        const quizComplete = document.getElementById('quizComplete');
+        const finalScore = document.getElementById('finalScore');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // Event Listeners
+        sequentialBtn.addEventListener('click', () => {
+            setQuizMode('sequential');
+        });
+
+        randomBtn.addEventListener('click', () => {
+            setQuizMode('random');
+        });
+
+        hiraganaBtn.addEventListener('click', () => {
+            setWritingMode('hiragana');
+        });
+
+        katakanaBtn.addEventListener('click', () => {
+            setWritingMode('katakana');
+        });
+
+        bothBtn.addEventListener('click', () => {
+            setWritingMode('both');
+        });
+
+        checkBtn.addEventListener('click', checkAnswer);
+        skipBtn.addEventListener('click', skipQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !isAnswered) {
+                checkAnswer();
+            }
+        });
+
+        // Functions
+        function setQuizMode(mode) {
+            quizMode = mode;
+            if (mode === 'sequential') {
+                sequentialBtn.classList.add('active');
+                randomBtn.classList.remove('active');
+            } else {
+                randomBtn.classList.add('active');
+                sequentialBtn.classList.remove('active');
+            }
+            restartQuiz();
+        }
+
+        function setWritingMode(mode) {
+            writingMode = mode;
+            if (mode === 'hiragana') {
+                hiraganaBtn.classList.add('active');
+                katakanaBtn.classList.remove('active');
+                bothBtn.classList.remove('active');
+            } else if (mode === 'katakana') {
+                katakanaBtn.classList.add('active');
+                hiraganaBtn.classList.remove('active');
+                bothBtn.classList.remove('active');
+            } else {
+                bothBtn.classList.add('active');
+                hiraganaBtn.classList.remove('active');
+                katakanaBtn.classList.remove('active');
+            }
+            restartQuiz();
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function getValidQuestions() {
+            let validQuestions = [...quizData];
+            
+            if (writingMode === 'hiragana') {
+                validQuestions = validQuestions.filter(q => q.hiragana !== '');
+            } else if (writingMode === 'katakana') {
+                validQuestions = validQuestions.filter(q => q.katakana !== '');
+            }
+            
+            return validQuestions;
+        }
+
+        function initQuiz() {
+            const validQuestions = getValidQuestions();
+            
+            if (quizMode === 'random') {
+                quizQuestions = shuffleArray(validQuestions);
+            } else {
+                quizQuestions = [...validQuestions];
+            }
+            
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            updateScore();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                showQuizComplete();
+                return;
+            }
+
+            isAnswered = false;
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            
+            quizNumber.textContent = currentQuestionIndex + 1;
+            questionText.textContent = currentQuestion.indonesia;
+            answerInput.value = '';
+            answerInput.classList.remove('correct', 'incorrect');
+            feedbackContainer.classList.remove('show');
+            checkBtn.style.display = 'flex';
+            nextBtn.style.display = 'none';
+            
+            updateProgress();
+            
+            // Focus on input field
+            answerInput.focus();
+        }
+
+        function checkAnswer() {
+            if (isAnswered) return;
+            
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            const userAnswer = answerInput.value.trim();
+            
+            if (!userAnswer) {
+                answerInput.classList.add('shake');
+                setTimeout(() => {
+                    answerInput.classList.remove('shake');
+                }, 500);
+                return;
+            }
+            
+            isAnswered = true;
+            let correctAnswer = '';
+            let isCorrect = false;
+            
+            // Check based on writing mode
+            if (writingMode === 'hiragana') {
+                correctAnswer = currentQuestion.hiragana;
+                isCorrect = userAnswer === correctAnswer;
+            } else if (writingMode === 'katakana') {
+                correctAnswer = currentQuestion.katakana;
+                isCorrect = userAnswer === correctAnswer;
+            } else {
+                // Both mode - check if answer matches either hiragana or katakana
+                isCorrect = userAnswer === currentQuestion.hiragana || userAnswer === currentQuestion.katakana;
+                correctAnswer = currentQuestion.hiragana || currentQuestion.katakana;
+                if (currentQuestion.hiragana && currentQuestion.katakana) {
+                    correctAnswer = `${currentQuestion.hiragana} atau ${currentQuestion.katakana}`;
+                }
+            }
+            
+            if (isCorrect) {
+                handleCorrectAnswer();
+            } else {
+                handleIncorrectAnswer(correctAnswer);
+            }
+        }
+
+        function handleCorrectAnswer() {
+            correctAnswers++;
+            updateScore();
+            
+            answerInput.classList.add('correct', 'pulse');
+            feedbackContainer.classList.add('show', 'correct');
+            
+            const randomEncouragement = encouragementWords[Math.floor(Math.random() * encouragementWords.length)];
+            feedbackTitle.innerHTML = '<i class="fas fa-check-circle"></i> <span>Benar!</span>';
+            feedbackText.textContent = randomEncouragement;
+            
+            checkBtn.style.display = 'none';
+            nextBtn.style.display = 'flex';
+        }
+
+        function handleIncorrectAnswer(correctAnswer) {
+            incorrectAnswers++;
+            updateScore();
+            
+            answerInput.classList.add('incorrect', 'shake');
+            feedbackContainer.classList.add('show', 'incorrect');
+            
+            const randomSarcastic = sarcasticWords[Math.floor(Math.random() * sarcasticWords.length)];
+            feedbackTitle.innerHTML = '<i class="fas fa-times-circle"></i> <span>Salah!</span>';
+            feedbackText.innerHTML = `${randomSarcastic} Jawaban yang benar adalah: <span class="correct-answer">${correctAnswer}</span>`;
+            
+            checkBtn.style.display = 'none';
+            nextBtn.style.display = 'flex';
+        }
+
+        function skipQuestion() {
+            incorrectAnswers++;
+            updateScore();
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestionIndex / quizQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+        }
+
+        function updateScore() {
+            correctScore.textContent = correctAnswers;
+            incorrectScore.textContent = incorrectAnswers;
+        }
+
+        function showQuizComplete() {
+            quizContent.style.display = 'none';
+            quizComplete.classList.add('show');
+            finalScore.textContent = `Skor Akhir: ${correctAnswers}/${quizQuestions.length}`;
+        }
+
+        function restartQuiz() {
+            quizContent.style.display = 'block';
+            quizComplete.classList.remove('show');
+            initQuiz();
+        }
+
+        // Initialize quiz on page load
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
